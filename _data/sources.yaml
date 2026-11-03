@@ -1,3 +1,22 @@
+- id: doi:10.64898/2026.10.26.761765
+  type: paper
+  date: 2026-10-27
+  image: https://www.biorxiv.org/content/biorxiv/early/2026/10/27/2026.10.26.761765/F2.large.jpg?width=800&height=600&carousel=1
+  tags:
+      - Audiovisual
+      - Speech
+      - Language
+      - Comprehension
+      - Frequency Tagging
+      - Rapid Invisible Frequency Tagging
+      - RIFT
+      - Intermodulation
+      - Interaction
+      - MEG
+      - EEG
+      - Ageing
+      - Older Adults
+
 - id: doi:10.64898/2026.07.08.737094
   type: paper
   date: 2026-7-13
