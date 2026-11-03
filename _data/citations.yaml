@@ -1,5 +1,34 @@
 # DO NOT EDIT, GENERATED AUTOMATICALLY
 
+- id: doi:10.64898/2026.10.26.761765
+  title: Older Adults Show Preserved Neural Signatures of Audiovisual Integration
+    but Altered Links to Speech Comprehension
+  authors:
+  - Charlie Reynolds
+  - Ole Jensen
+  - Katrien Segaert
+  - Hyojin Park
+  publisher: openRxiv
+  date: ''
+  link: https://doi.org/hcq2sb
+  type: paper
+  image: https://www.biorxiv.org/content/biorxiv/early/2026/10/27/2026.10.26.761765/F2.large.jpg?width=800&height=600&carousel=1
+  tags:
+  - Audiovisual
+  - Speech
+  - Language
+  - Comprehension
+  - Frequency Tagging
+  - Rapid Invisible Frequency Tagging
+  - RIFT
+  - Intermodulation
+  - Interaction
+  - MEG
+  - EEG
+  - Ageing
+  - Older Adults
+  plugin: sources.py
+  file: sources.yaml
 - id: doi:10.64898/2026.07.08.737094
   title: Augmenting Speech Comprehension using Rapid Frequency Tagging
   authors:
