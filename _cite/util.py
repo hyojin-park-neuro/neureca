@@ -7,7 +7,7 @@ import json
 import yaml
 from yaml.loader import SafeLoader
 from pathlib import Path
-from datetime import datetime
+from datetime import date as date_type, datetime
 from rich import print
 from diskcache import Cache
 
@@ -76,6 +76,11 @@ def format_date(date):
     format date as YYYY-MM-DD, or no date if malformed
     """
 
+    # PyYAML parses unquoted ISO dates as datetime.date objects.
+    if isinstance(date, datetime):
+        return date.date().isoformat()
+    if isinstance(date, date_type):
+        return date.isoformat()
     try:
         return datetime.strptime(date, "%Y-%m-%d").strftime("%Y-%m-%d")
     except Exception:

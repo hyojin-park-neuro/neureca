@@ -10,6 +10,9 @@ on:
     outputs:
       changed:
         value: ${{ jobs.update-citations.outputs.changed }}
+      commit-sha:
+        description: Exact revision containing the generated citations
+        value: ${{ jobs.update-citations.outputs.commit-sha }}
 
   # run if user manually requests it
   workflow_dispatch:
@@ -36,7 +39,8 @@ jobs:
         uses: actions/checkout@v3
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.head_ref }}
+          # Use the branch tip, not the original event SHA, for queued runs.
+          ref: ${{ github.head_ref || github.ref_name }}
 
       - name: Setup Python
         uses: actions/setup-python@v4
@@ -55,10 +59,12 @@ jobs:
 
       - name: Check if citations changed
         id: changed
-        uses: tj-actions/verify-changed-files@v13
-        with:
-          files: |
-            _data/citations.yaml
+        run: |
+          if git diff --quiet -- _data/citations.yaml; then
+            echo "files_changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "files_changed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Commit updated citations to branch
         if: |
@@ -67,6 +73,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v4
         with:
           commit_message: "Update citations"
+          file_pattern: _data/citations.yaml
 
       - name: Open pull request with updated citations
         if: |
@@ -77,5 +84,10 @@ jobs:
           branch: citation-update
           title: Periodic citation update
 
+      - name: Record citation revision
+        id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
     outputs:
       changed: ${{ steps.changed.outputs.files_changed }}
+      commit-sha: ${{ steps.revision.outputs.sha }}

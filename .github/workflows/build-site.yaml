@@ -4,6 +4,11 @@ run-name: build live site
 on:
   # run when called from another workflow
   workflow_call:
+    inputs:
+      ref:
+        description: Exact revision to publish after citation generation
+        type: string
+        required: false
 
   # run if user manually requests it
   workflow_dispatch:
@@ -26,6 +31,9 @@ jobs:
 
       - name: Checkout branch contents
         uses: actions/checkout@v3
+        with:
+          # Never fall back to the original push SHA after citations were committed.
+          ref: ${{ inputs.ref || github.event.repository.default_branch }}
 
       - name: Install Ruby packages
         uses: ruby/setup-ruby@v1

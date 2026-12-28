@@ -9,16 +9,21 @@ on:
   # run if user manually requests it
   workflow_dispatch:
 
+# Serialize live updates so a newer source edit cannot be overwritten by an older run.
+concurrency:
+  group: live-site-main
+  cancel-in-progress: false
+
 permissions:
   contents: write
   pull-requests: write
 
 jobs:
   update-citations:
-    # skip first run because nothing enabled or setup yet
-    if: github.run_number != 1
     uses: ./.github/workflows/update-citations.yaml
 
   build-site:
     needs: update-citations
     uses: ./.github/workflows/build-site.yaml
+    with:
+      ref: ${{ needs.update-citations.outputs.commit-sha }}
