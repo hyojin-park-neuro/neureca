@@ -106,6 +106,19 @@ log()
 
 log("Generating citations")
 
+# Keep metadata from the last successful generation as a fallback if an
+# external metadata service is temporarily unavailable.
+previous_citations = {}
+if Path(output_file).is_file():
+    try:
+        previous = load_data(output_file)
+        if list_of_dicts(previous):
+            previous_citations = {
+                item["id"]: item for item in previous if item.get("id")
+            }
+    except Exception as e:
+        log(f"Cannot read previous citation metadata: {e}", 1, "WARNING")
+
 # list of new citations
 citations = []
 
@@ -129,15 +142,24 @@ for index, source in enumerate(sources):
 
         # if Manubot cannot cite source
         except Exception as e:
-            # if regular source (id entered by user), throw error
-            if source.get("plugin") == "sources.py":
+            previous = previous_citations.get(_id, {})
+            if previous.get("title"):
+                log(f"Metadata lookup failed for {_id}; using previous metadata: {e}", 3, "WARNING")
+                # Only reuse bibliographic metadata. The source remains authoritative
+                # for all fields, including images and tags that may have been removed.
+                citation = {
+                    key: previous[key] for key in
+                    ("id", "title", "authors", "publisher", "date", "link")
+                    if key in previous
+                }
+            elif source.get("title") and source.get("authors") and source.get("link"):
+                log(f"Metadata lookup failed for {_id}; using explicit source metadata: {e}", 3, "WARNING")
+            elif source.get("plugin") == "sources.py":
+                # A new, unresolved source needs valid metadata before publication.
                 log(e, 3, "ERROR")
                 error = True
-            # otherwise, if from metasource (id retrieved from some third-party API), just warn
             else:
                 log(e, 3, "WARNING")
-                # discard source
-                # continue
 
     # preserve fields from input source, overriding existing fields
     citation.update(source)
@@ -154,11 +176,14 @@ log()
 log("Saving updated citations")
 
 # save new citations
-try:
-    save_data(output_file, citations)
-except Exception as e:
-    log(e, level="ERROR")
-    error = True
+if not error:
+    try:
+        save_data(output_file, citations)
+    except Exception as e:
+        log(e, level="ERROR")
+        error = True
+else:
+    log("Keeping previous citations; generation was incomplete", level="WARNING")
 
 
 # exit at end, so user can see all errors in one run
