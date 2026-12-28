@@ -18,7 +18,8 @@ permissions:
 
 jobs:
   build-preview:
-    runs-on: ubuntu-latest
+    # Pin the compatible runner; Ubuntu 26.04 cannot compile posix-spawn 0.3.15.
+    runs-on: ubuntu-24.04
 
     steps:
       # for debugging
