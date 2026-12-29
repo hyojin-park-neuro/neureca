@@ -12,6 +12,8 @@ nav:
 {% include neureca-icon.html name="mic-signal" %} **[NEURECA Group featured in a podcast!](https://notebooklm.google.com/notebook/ed8af334-6baf-4f64-9530-138f5fed01a6/audio){:target="_blank"}** (powered by Gemini {% include neureca-icon.html name="sparkles" %})
 
 ## 2026
+- {% include neureca-icon.html name="party-popper" %} Dr. Hyojin Park is a Co-Investigator (Co-I) on **[The Digital Brain Project](https://digitalbrainproject.org/){:target="_blank"}**, contributing to *"Perceptual Decision Making And Brain-State Dynamics Using SQUID-MEG And OPM-MEG"*, a collaboration between the Hôpital Fondation Adolphe de Rothschild in Paris and the Université de Montréal, sponsored by Meta. **£350,000.**
+
 - {% include neureca-icon.html name="party-popper" %} Huge Congratulations! Two papers are accepted at **NeurIPS 2026 Main Track**!! 
   - *"SENSE: Semantic Neural Speech Synthesis from Brain Dynamics via Spatial Graph Encoding"* by Jisoo Park, Seonghak Lee, Hyojin Park<sup>&#42;</sup>, Junseok Kwon<sup>&#42;</sup> (&#42;co-corresponding authors)
   - *"What Do SAE Features Encode? Evidence from Human Neural Activity"* by Yujin Kang, Hyojin Park, Yoon-Sik Cho
