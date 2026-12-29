@@ -1,0 +1,13 @@
+{% if include.link %}
+  <a class="v26-member{% unless include.image %} is-placeholder{% endunless %}" href="{{ include.link | relative_url }}"{% if include.link contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %} data-name="{{ include.name | escape }}" data-role="{{ include.role | escape }}" aria-label="{{ include.name | escape }}, {{ include.role | escape }}">
+{% else %}
+  <div class="v26-member{% unless include.image %} is-placeholder{% endunless %}" data-name="{{ include.name | escape }}" data-role="{{ include.role | escape }}" aria-label="{{ include.name | escape }}, {{ include.role | escape }}">
+{% endif %}
+    {% if include.image %}
+      <span class="v26-member-image"><img src="{{ include.image | relative_url }}" alt="{{ include.name | escape }}" loading="lazy" decoding="async"></span>
+    {% else %}
+      {% assign given_name = include.name | split: " " | first %}
+      <span class="v26-member-image v26-member-placeholder"><svg viewBox="0 0 48 58" aria-hidden="true"><path d="M9 5V47 M39 5V47 M9 26H39 M9 5L39 47" fill="none" stroke="currentColor" stroke-width="1.5"></path><circle cx="24" cy="26" r="2.5" fill="currentColor"></circle></svg><span class="v26-member-token text-small">{{ given_name | escape }}</span></span>
+    {% endif %}
+    <span class="v26-member-label text-small"><strong class="v26-name-full">{{ include.name | escape }}</strong></span>
+{% if include.link %}</a>{% else %}</div>{% endif %}

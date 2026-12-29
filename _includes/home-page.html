@@ -74,7 +74,29 @@
 
   <section class="v26-team" id="v26-people" aria-labelledby="v26-team-title">
     <div class="v26-team-head"><p class="v26-team-kicker text-small text-muted">The NEURECA collective</p><h2 id="v26-team-title">Many minds. One shared question.</h2><p class="v26-team-note text-small text-muted">Distinct perspectives · a shared pursuit</p></div>
-    <div class="v26-team-stage" id="v26-team-stage" aria-label="Current NEURECA members animate and settle into an H"><svg class="v26-team-mark" viewBox="0 0 100 100" role="img" aria-label="Guide lines for the H-shaped team arrangement" preserveAspectRatio="none"><path d="M4 7V93 M96 7V93 M4 50H96" fill="none" stroke="currentColor" stroke-width="0.5"></path></svg>{% for person in site.data.home_team %}<a class="v26-member{% unless person.image %} is-placeholder{% endunless %}" href="{{ person.url | relative_url }}" data-name="{{ person.name }}" data-role="{{ person.role }}" aria-label="{{ person.name }}, {{ person.role }}">{% if person.image %}<span class="v26-member-image"><img src="{{ person.image | relative_url }}" alt="{{ person.name }}" loading="lazy" decoding="async"></span>{% else %}{% assign given_name = person.name | split: " " | first %}<span class="v26-member-image v26-member-placeholder"><svg viewBox="0 0 48 58" aria-hidden="true"><path d="M9 5V47 M39 5V47 M9 26H39 M9 5L39 47" fill="none" stroke="currentColor" stroke-width="1.5"></path><circle cx="24" cy="26" r="2.5" fill="currentColor"></circle></svg><span class="v26-member-token text-small">{{ given_name }}</span></span>{% endif %}<span class="v26-member-label text-small"><strong class="v26-name-full">{{ person.name }}</strong></span></a>{% endfor %}</div>
+    <div class="v26-team-stage" id="v26-team-stage" aria-label="Current NEURECA members animate and settle into an H"><svg class="v26-team-mark" viewBox="0 0 100 100" role="img" aria-label="Guide lines for the H-shaped team arrangement" preserveAspectRatio="none"><path d="M4 7V93 M96 7V93 M4 50H96" fill="none" stroke="currentColor" stroke-width="0.5"></path></svg>
+      {% assign principal = site.members | where: "role", "pi" | first %}
+      {% if principal %}
+        {% include home-team-member.html name=principal.name role="Principal Investigator" image=principal.image link=principal.url %}
+      {% endif %}
+      {% for section in site.data.current_team %}
+        {% for item in section.members %}
+          {% assign profile = site.members | where: "name", item.name | first %}
+          {% assign member_image = item.image | default: profile.image %}
+          {% assign member_link = item.link | default: profile.url %}
+          {% case section.title %}
+            {% when "Postgraduate Students" %}
+              {% if profile.role == "phd" %}{% assign default_role = "PhD Researcher" %}{% else %}{% assign default_role = "Postgraduate Student" %}{% endif %}
+            {% when "Research Assistants" %}{% assign default_role = "Research Assistant" %}
+            {% when "Internship Students" %}{% assign default_role = "Research Intern" %}
+            {% when "Undergraduate Students" %}{% assign default_role = "Undergraduate Student" %}
+            {% else %}{% assign default_role = section.title %}
+          {% endcase %}
+          {% assign member_role = item.role | default: default_role %}
+          {% include home-team-member.html name=item.name role=member_role image=member_image link=member_link %}
+        {% endfor %}
+      {% endfor %}
+    </div>
     <div class="v26-connect" data-home-connect><span class="text-small">CONNECT WITH NEURECA</span>{% include social-links.html %}</div>
   </section>
 

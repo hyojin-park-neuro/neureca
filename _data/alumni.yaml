@@ -7,6 +7,14 @@
 - title: Postgraduate Students
   icon: fa-solid fa-user-graduate
   members:
+    - name: Thomas Roberts
+      years: 2025-26
+    - name: Younggyu Lee
+      years: 2025-26
+    - name: Jaya Sharma
+      years: 2025-26
+    - name: Jay Poh
+      years: 2025-26
     - name: Alexander Zust
       years: 2024-25
     - name: Christopher Fairhurst
@@ -31,6 +39,22 @@
 - title: Undergraduate Students
   icon: fa-solid fa-user-gear
   members:
+    - name: Clarence Alabi
+      years: 2025-26
+    - name: Cai Day
+      years: 2025-26
+    - name: Andrew Opuni
+      years: 2025-26
+    - name: Eleanor Page
+      years: 2025-26
+    - name: Noa Levy
+      years: 2025-26
+    - name: Woojae Shin
+      years: 2025-26
+    - name: Cameron Wallace
+      years: 2025-26
+    - name: Yu-Zhen Wong
+      years: 2025-26
     - name: Abby Korter
       years: 2024-25
     - name: Amber Hanan
