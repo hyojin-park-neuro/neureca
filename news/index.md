@@ -21,7 +21,6 @@ nav:
 - Dr. Hyojin Park is invited to give a talk at the BrainLink X-Lab Day–Technology Exchange through Brain Circulation Network. Daegu, South Korea. 11-13 November 2026.
 
 - Dr. Hyojin Park is invited to give a talk at "Symposium on the Cognitive and Neural Mechanism of Reading", supported by the Royal Society, Beijing, China. "Neural Processing of Linguistic Meaning: From Discourse Topics to Iconicity". 26-27 August 2026.
-{% include figure.html image="images/photo_members/photo_royal_society_reading_2026.webp" link="images/photo_members/photo_royal_society_reading_2026.webp" width="40%" %}
 
 - {% include neureca-icon.html name="party-popper" %} Congratulations! [Xin Wang](https://www.neureca.org/members/xin-wang.html){:target="_blank"} is invited to give an [oral session at the BIOMAG 2026](https://biomag2026.scimeeting.cn/en/web/index/31426_3427437){:target="_blank"} (The 24th International Conference on Biomagnetism), Beijing, China, presenting her exciting work titled "Exploring Cardiac Phase Relationships in Reading-related Saccades during Natural Reading". 23-25 August 2026.
 {% include figure.html image="images/photo_members/photo_xin_wang_biomag2026.webp" link="images/photo_members/photo_xin_wang_biomag2026.webp" width="40%" %}
